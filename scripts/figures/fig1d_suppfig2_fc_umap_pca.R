@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmArch | Fig 1D + Supp Fig 2: UMAP/PCA of fold-change profiles by pathogen and response
+# ImmuneArch | Fig 1D + Supp Fig 2: UMAP/PCA of fold-change profiles by pathogen and response
 # In : DATA_DIR/filtered_expression_data_FC_age_residualized.csv. Out: FIG_DIR
 # Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================

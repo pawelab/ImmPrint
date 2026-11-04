@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmArch | BTM module scores: mean, weighted mean, GSVA
+# ImmuneArch | BTM module scores: mean, weighted mean, GSVA
 # Function library (sourced by scripts/02_feature_engineering.qmd).
 # Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================

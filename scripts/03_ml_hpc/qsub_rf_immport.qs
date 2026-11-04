@@ -21,7 +21,7 @@ export OPENBLAS_NUM_THREADS="${NSLOTS:-1}"
 
 BASEDIR="/path/to/fc_imm_pipeline"            # EDIT: pipeline output root (contains sanitized/)
 DATADIR="${BASEDIR}/sanitized"
-SCRIPT="/path/to/ImmArch/scripts/03_ml_hpc/run_rank_ml.R"   # EDIT
+SCRIPT="/path/to/ImmuneArch/scripts/03_ml_hpc/run_rank_ml.R"   # EDIT
 OUTBASE="${BASEDIR}/results"
 FILELIST="${BASEDIR}/vaccine_files_with_response.tsv"
 

@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmArch | Step 0: build timepoint expression tables from the ISDR eset
+# ImmuneArch | Step 0: build timepoint expression tables from the ISDR eset
 # Source: HIPC Immune Signatures Data Resource (Diray-Arce et al. 2022,
 #         Sci Data 9:635, https://doi.org/10.1038/s41597-022-01714-7)
 # Adapted from pandora_hipc/2024/data_combine/main.R.
@@ -23,7 +23,7 @@ suppressPackageStartupMessages({
   library(dplyr)
 })
 
-eset_file <- Sys.getenv("IMMARCH_ESET",
+eset_file <- Sys.getenv("IMMUNEARCH_ESET",
                         file.path(DATA_DIR, "all_noNorm_withResponse_eset.rds"))
 data <- readRDS(eset_file)
 

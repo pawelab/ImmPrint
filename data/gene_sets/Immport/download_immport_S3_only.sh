@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# ImmArch | ImmPort gene lists, step 2: download each list and merge
+# ImmuneArch | ImmPort gene lists, step 2: download each list and merge
 # Fetches <id>.json for every list in immport_gene_list_index.csv from
 # https://s3.immport.org/release/genelists/current and writes
 # immport_all_genes_long.csv (list_id, list_name, source, gene).

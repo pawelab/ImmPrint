@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmArch | Step 6: power analysis, gene vs module level (Supp Fig 10)
+# ImmuneArch | Step 6: power analysis, gene vs module level (Supp Fig 10)
 # Uses pwr; no input data. Out: FIG_DIR/power_curve_*.pdf
 # Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================

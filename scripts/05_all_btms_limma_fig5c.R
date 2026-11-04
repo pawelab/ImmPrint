@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmArch | Step 5: limma DE on all BTMs + cross-pathogen volcano (Fig 5C)
+# ImmuneArch | Step 5: limma DE on all BTMs + cross-pathogen volcano (Fig 5C)
 # In : PIPELINE_DIR/sanitized/FC_resid/btm_pathways/btm_gsva/*_gsva_noMed.csv
 # Out: PIPELINE_DIR/results/all_BTMs/ (limma table -> Supp Data 7-9; volcano PDFs)
 # Author: Stephanie P Hao (sphao@bu.edu)
