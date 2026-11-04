@@ -190,6 +190,7 @@ meta1_sub <- m$meta[match(common_ids, id1), , drop = FALSE]
 
 # FC on VST scale (logFC proxy): min - zero
 fc_expr <- expr1_resid_sub - expr0_resid_sub
+fc_expr_raw <- expr1_raw_sub - expr0_raw_sub
 
 umap_plot <- function(expr_mat,
                       meta_df,
@@ -270,6 +271,19 @@ p_umap_resid <- umap_plot(
 
 p_umap_raw
 p_umap_resid
+
+# out_dir <- file.path(FIG_DIR, "resid_umap/")
+# ggsave(
+#   filename=paste0(out_dir,"age_residualized_t0_raw.pdf"),
+#   plot = p_umap_raw,
+#   width = 10, height = 8, dpi = 300
+# )
+# 
+# ggsave(
+#   filename=paste0(out_dir,"age_residualized_t0_resid.pdf"),
+#   plot = p_umap_resid,
+#   width = 10, height = 8, dpi = 300
+# )
 ```
 
 ### Time Min
@@ -293,7 +307,8 @@ p_umap_min_resid <- umap_plot(
   label    = "Time min (AGE-RESID)"
 )
 
-p_umap_min_resid
+p_umap_min_resid_time<-p_umap_min_resid
+p_umap_min_resid_time
 
 p_umap_min_resid <- umap_plot(
   expr_mat = expr1_resid_sub,
@@ -303,20 +318,52 @@ p_umap_min_resid <- umap_plot(
 )
 
 p_umap_min_resid
+
+# out_dir <- file.path(FIG_DIR, "resid_umap/")
+# ggsave(
+#   filename=paste0(out_dir,"age_residualized_t1_raw.pdf"),
+#   plot = p_umap_min_raw,
+#   width = 10, height = 8, dpi = 300
+# )
+# 
+# ggsave(
+#   filename=paste0(out_dir,"age_residualized_t1_resid.pdf"),
+#   plot = p_umap_min_resid_time,
+#   width = 10, height = 8, dpi = 300
+# )
 ```
 
 ### Foldchange
 
 ```{r}
 #| label: UMAP FC
-p_umap_fc_resid <- umap_plot(
+p_umap_fc_raw_age <- umap_plot(
+  expr_mat = fc_expr_raw,
+  meta_df  = meta0_sub,
+  color_by = "age_imputed",
+  label    = "FC min − zero (RAW)"
+)
+
+p_umap_fc_raw_age
+
+
+p_umap_fc_raw <- umap_plot(
+  expr_mat = fc_expr_raw,
+  meta_df  = meta0_sub,
+  color_by = "pathogen",
+  label    = "FC min − zero (RAW)"
+)
+
+p_umap_fc_raw
+
+p_umap_fc_resid_age <- umap_plot(
   expr_mat = fc_expr,
   meta_df  = meta0_sub,
   color_by = "age_imputed",
   label    = "FC min − zero (AGE-RESID)"
 )
 
-p_umap_fc_resid
+p_umap_fc_resid_age
 
 
 p_umap_fc_resid <- umap_plot(
@@ -327,6 +374,22 @@ p_umap_fc_resid <- umap_plot(
 )
 
 p_umap_fc_resid
+
+
+# out_dir <- file.path(FIG_DIR, "resid_umap/")
+# ggsave(
+#   filename=paste0(out_dir,"age_residualized_fc_raw.pdf"),
+#   plot = p_umap_fc_raw_age,
+#   width = 10, height = 8, dpi = 300
+# )
+# 
+# ggsave(
+#   filename=paste0(out_dir,"age_residualized_fc_resid.pdf"),
+#   plot = p_umap_fc_resid_age,
+#   width = 10, height = 8, dpi = 300
+# )
+
+
 ```
 
 ## Session Info
