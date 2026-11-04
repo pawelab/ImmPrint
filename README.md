@@ -27,10 +27,7 @@ ImmArch/
 │   ├── 05_all_btms_limma_fig5c.R
 │   ├── 06_power_analysis_suppfig10.R
 │   └── figures/             # stand-alone figure/table scripts
-├── docs/FIGURES.md          # figure/table → script map
-└── notebooks/
-    ├── exploratory/         # cohort PCA/UMAP overview (not required for results)
-    └── qc/                  # responder-label consistency check
+└── docs/FIGURES.md          # figure/table → script map
 ```
 
 ## Setup
@@ -95,8 +92,6 @@ Gene sets:
 ## Software
 
 R 4.4.3 (ML on BU SCC) and R 4.5.2 (downstream analyses). Main packages: caret, randomForest, glmnet, kernlab, dbarts, pROC, PRROC, GSVA 2.4.5, limma 3.66.0, rpart 4.1.24, pvca 1.50.0, pwr 1.3-0, ggplot2 4.0.2, tidyverse 2.0.0.
-
-The exploratory notebooks in `notebooks/` also source a public helper file: `https://raw.githubusercontent.com/sph17/helperScripts/main/R/utils.R`.
 
 ## Citation
 
