@@ -2,6 +2,7 @@
 # ImmArch | Project paths
 # Every script sources this file. Override any path with an environment
 # variable (e.g. in ~/.Renviron) instead of editing scripts.
+# Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
 IMMARCH_ROOT <- here::here()

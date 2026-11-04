@@ -13,6 +13,7 @@
 # every table contains ALL samples in the eset. Metadata columns are filled
 # only for samples in the requested subset and are NA for all other samples.
 # Downstream steps keep the subset with filter(!is.na(age_imputed)).
+# Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
 source(here::here("config.R"))

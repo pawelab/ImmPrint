@@ -2,6 +2,7 @@
 # ImmArch | Restrict expression to ImmPort immune genes
 # Function library. ImmPort features were benchmarked (Supp Table 2)
 # but not used for the final models.
+# Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
 library(dplyr)

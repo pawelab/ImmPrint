@@ -1,6 +1,7 @@
 # =============================================================================
 # ImmArch | ImmPort GO-pathway scores: mean, weighted mean, GSVA
 # Function library. Used for the ImmPort benchmark (Supp Table 2).
+# Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
 # ================= ImmPort pathway scoring from *_IMMPORTgenes.csv =================

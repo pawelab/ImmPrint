@@ -2,6 +2,7 @@
 # ImmArch | Variance-based gene filtering, per pathogen
 # Function library (sourced by scripts/02_feature_engineering.qmd).
 # Keeps the top-X% most variable genes per pathogen in 5% steps.
+# Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
 filter_by_pathogen_variance <- function(

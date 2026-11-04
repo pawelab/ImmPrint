@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Stephanie P Hao (sphao@bu.edu)
 set -euo pipefail
 
 # Run from the directory where your qsub_*.qs files live,

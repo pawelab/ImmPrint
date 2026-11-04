@@ -1,5 +1,6 @@
 ---
 title: "Step 1: Residualize Age and Create FC Datasets"
+author: "Stephanie P Hao (sphao@bu.edu)"
 format: 
   html:
     toc: true

@@ -1,4 +1,5 @@
 #!/bin/bash -l
+# Author: Stephanie P Hao (sphao@bu.edu)
 #$ -P your_scc_project          # EDIT: your SCC project
 #$ -N ml1
 #$ -t 2-154

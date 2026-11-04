@@ -4,6 +4,7 @@
 # on the variance-filtered and BTM-gene datasets (outputs in supportingModels/).
 # In : PIPELINE_DIR/results/*/rf/*/test_holdout/{roc,pr}_curve.csv and
 #      PIPELINE_DIR/supportingModels/... (gene-level comparison models)
+# Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
 source(here::here("config.R"))

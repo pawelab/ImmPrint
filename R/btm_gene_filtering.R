@@ -1,6 +1,7 @@
 # =============================================================================
 # ImmArch | Restrict expression to BTM member genes
 # Function library (sourced by scripts/02_feature_engineering.qmd).
+# Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
 library(dplyr)

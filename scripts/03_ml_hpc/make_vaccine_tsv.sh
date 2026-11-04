@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Stephanie P Hao (sphao@bu.edu)
 set -euo pipefail
 
 base="$(pwd -P)"

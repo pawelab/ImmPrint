@@ -1,5 +1,6 @@
 ---
 title: "Dataset Filtration Pipeline: variance → BTM genes → BTM pathways (GSVA)"
+author: "Stephanie P Hao (sphao@bu.edu)"
 format: 
   html:
     toc: true

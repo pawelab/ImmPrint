@@ -3,6 +3,7 @@
 # In : PIPELINE_DIR/results/weighted_knee_module_correlations/*_cor_matrix.csv
 #      (written by scripts/04_tripathogen_analyses.qmd)
 # Out: FIG_DIR/heatmaps_with_scale/, FIG_DIR/heatmaps_raw/
+# Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
 source(here::here("config.R"))

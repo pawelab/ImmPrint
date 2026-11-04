@@ -1,5 +1,6 @@
 ---
 title: "Tri-Pathogen Model Feature Importance"
+author: "Stephanie P Hao (sphao@bu.edu)"
 format: 
   html:
     toc: true

@@ -1,6 +1,7 @@
 # =============================================================================
 # ImmArch | Fig 1C: antibody response distributions by pathogen and response group
 # In : DATA_DIR/filtered_expression_data_FC_age_residualized.csv. Out: FIG_DIR
+# Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
 source(here::here("config.R"))

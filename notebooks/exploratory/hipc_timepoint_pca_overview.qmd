@@ -1,5 +1,6 @@
 ---
 title: "Timepoints Dimesnionality Reduction Overview"
+author: "Stephanie P Hao (sphao@bu.edu)"
 format: 
   html:
     toc: true

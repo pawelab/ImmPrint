@@ -4,6 +4,7 @@
 # Models: glmnet, svmRadial, rf, bart (caret). 80/20 stratified split,
 # repeated k-fold CV, held-out ROC/PR, permutation feature importance.
 # Called by the qsub_*.qs array jobs. See README for an example call.
+# Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
 
