@@ -1,13 +1,23 @@
-# =============================================================================
-# ImmArch | Step 1: age residualization + fold-change dataset
-# Residualizes each gene on age (Y ~ Age) at baseline and post-vaccination,
-# then computes FC = post - baseline on the VST scale.
-# In : DATA_DIR/filtered_expression_data_{timepoint_0,minimum_timepoint}_with_meta.csv
-# Out: DATA_DIR/filtered_expression_data_FC_age_residualized.csv
-# =============================================================================
+---
+title: "Step 1: Residualize Age and Create FC Datasets"
+format: 
+  html:
+    toc: true
+    code-fold: true
+    toc-location: left-body
+    embed-resources: true
+  pdf: default
+editor: visual
+---
 
+## Residualize Age + FC Calculation
+
+Residualizes age for T0 and T1 and then using the VST residualized expr numbers to create vaccine FC dataset. Running Code
+
+```{r}
+#| echo: false
+#| label: readin file
 source(here::here("config.R"))
-
 library(tidyverse)
 
 set.seed(2026)
@@ -17,16 +27,16 @@ mfile <- file.path(DATA_DIR, "filtered_expression_data_minimum_timepoint_with_me
 
 n_metadata_cols <- 35  # adjust if needed
 
-
 zero <- read_csv(zfile, show_col_types = FALSE) %>%
   filter(!is.na(age_imputed))
 
 min <- read_csv(mfile, show_col_types = FALSE) %>%
   filter(!is.na(age_imputed))
+```
 
-## -----------------------------
-## Helpers
-## -----------------------------
+```{r}
+#| include: false
+#| label: helpers
 
 split_meta_expr <- function(df, n_metadata_cols) {
   meta <- df[, 1:n_metadata_cols, drop = FALSE]
@@ -62,6 +72,11 @@ pick_id_col <- function(meta) {
   if (length(hit) == 0) stop("No participant ID column found.")
   hit[1]
 }
+```
+
+```{r}
+#| label: residualize and calculate
+#| echo: false
 
 ## -----------------------------
 ## 1) Split metadata / expression
@@ -137,6 +152,27 @@ write_csv(fc_df, out_file)
 # confirm
 message("Saved age-residualized FC dataset to:\n", out_file)
 
+# FC on VST scale (logFC proxy): min - zero (NO residualization)
+fc_expr_noresid <- expr1_sub - expr0_sub
+rownames(fc_expr_noresid) <- common_ids
+
+meta0_sub <- z$meta[match(common_ids, id0), , drop = FALSE]
+fc_df_noresid <- cbind(meta0_sub, as.data.frame(fc_expr_noresid, check.names = FALSE))
+
+# save
+out_file_noresid <- file.path(DATA_DIR, "filtered_expression_data_FC_age_notresidualized.csv")
+
+write_csv(fc_df_noresid, out_file_noresid)
+
+message("Saved FC dataset (no residualization) to:\n", out_file_noresid)
+
+```
+
+## Plots
+
+```{r}
+#| echo: false
+#| label: UMAP functions
 library(uwot)
 library(ggplot2)
 
@@ -163,14 +199,14 @@ umap_plot <- function(expr_mat,
                       n_neighbors = 15,
                       min_dist = 0.1,
                       metric = "cosine") {
-  
+
   if (!requireNamespace("uwot", quietly = TRUE)) {
     stop("Please install the 'uwot' package.")
   }
-  
+
   # scale expression
   expr_scaled <- scale(expr_mat)
-  
+
   set.seed(seed)
   emb <- uwot::umap(
     expr_scaled,
@@ -179,24 +215,24 @@ umap_plot <- function(expr_mat,
     metric = metric,
     verbose = FALSE
   )
-  
+
   dfp <- data.frame(
     UMAP1 = emb[, 1],
     UMAP2 = emb[, 2]
   )
-  
+
   dfp[[color_by]] <- meta_df[[color_by]]
-  
+
   # detect discrete vs continuous
   is_discrete <- is.factor(dfp[[color_by]]) ||
-    is.character(dfp[[color_by]])
-  
+                 is.character(dfp[[color_by]])
+
   # Okabe–Ito palette (color-blind friendly)
   okabe_ito <- c(
     "#000000", "#E69F00", "#56B4E9", "#009E73",
     "#F0E442", "#0072B2", "#D55E00", "#CC79A7"
   )
-  
+
   ggplot(dfp, aes(UMAP1, UMAP2, color = .data[[color_by]])) +
     geom_point(size = 2, alpha = 0.85) +
     {
@@ -213,13 +249,43 @@ umap_plot <- function(expr_mat,
     )
 }
 
+```
 
-p_umap_raw   <- umap_plot(expr0_raw_sub,  meta0_sub, color_by = "age_imputed", label = "T0 RAW")
-p_umap_resid <- umap_plot(expr0_resid_sub, meta0_sub, color_by = "age_imputed", label = "T0 AGE-RESID")
+### Time 0
+
+```{r}
+#| label: UMAP T0
+
+p_umap_raw   <- umap_plot(
+  expr0_raw_sub,  
+  meta0_sub, 
+  color_by = "age_imputed", 
+  label = "T0 RAW")
+
+p_umap_resid <- umap_plot(
+  expr0_resid_sub, 
+  meta0_sub, 
+  color_by = "age_imputed", 
+  label = "T0 AGE-RESID")
 
 p_umap_raw
 p_umap_resid
+```
 
+### Time Min
+
+```{r}
+#| label: UMAP T1
+
+p_umap_min_raw   <- umap_plot(
+  expr1_raw_sub,  
+  meta1_sub, 
+  color_by = "age_imputed", 
+  label = "T min RAW")
+
+p_umap_min_raw
+
+# UMAP on age-residualized expression at time min
 p_umap_min_resid <- umap_plot(
   expr_mat = expr1_resid_sub,
   meta_df  = meta1_sub,
@@ -229,6 +295,20 @@ p_umap_min_resid <- umap_plot(
 
 p_umap_min_resid
 
+p_umap_min_resid <- umap_plot(
+  expr_mat = expr1_resid_sub,
+  meta_df  = meta1_sub,
+  color_by = "pathogen",
+  label    = "Time min (AGE-RESID)"
+)
+
+p_umap_min_resid
+```
+
+### Foldchange
+
+```{r}
+#| label: UMAP FC
 p_umap_fc_resid <- umap_plot(
   expr_mat = fc_expr,
   meta_df  = meta0_sub,
@@ -238,6 +318,7 @@ p_umap_fc_resid <- umap_plot(
 
 p_umap_fc_resid
 
+
 p_umap_fc_resid <- umap_plot(
   expr_mat = fc_expr,
   meta_df  = meta0_sub,
@@ -246,3 +327,11 @@ p_umap_fc_resid <- umap_plot(
 )
 
 p_umap_fc_resid
+```
+
+## Session Info
+
+```{r}
+#| label: session info
+sessionInfo()
+```

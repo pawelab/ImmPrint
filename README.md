@@ -17,7 +17,7 @@ ImmArch/
 │   ├── immport_gene_filtering.R
 │   └── immport_pathway_scores.R
 ├── scripts/                 # run in numeric order
-│   ├── 01_residualize_age_fc.R
+│   ├── 01_residualize_age_fc.qmd
 │   ├── 02_feature_engineering.qmd
 │   ├── 03_ml_hpc/           # SGE array jobs (BU SCC) + run_rank_ml.R
 │   ├── 04_tripathogen_analyses.qmd
@@ -49,7 +49,7 @@ Open `ImmArch.Rproj` (or run from the repo root) so that `here::here()` resolves
 
 | Step | Script | What it does | Main output |
 |---|---|---|---|
-| 1 | `scripts/01_residualize_age_fc.R` | Regresses each gene on age (`Y ~ Age`) at baseline and post-vaccination and keeps the residuals. Then computes FC = post − baseline. | `DATA_DIR/filtered_expression_data_FC_age_residualized.csv` |
+| 1 | `scripts/01_residualize_age_fc.qmd` | Regresses each gene on age (`Y ~ Age`) at baseline and post-vaccination and keeps the residuals. Then computes FC = post − baseline. | `DATA_DIR/filtered_expression_data_FC_age_residualized.csv` |
 | 2 | `scripts/02_feature_engineering.qmd` | Variance filter (5% steps), then BTM genes, then BTM scores (mean / weighted / GSVA). Drops moderate responders and writes the sanitized datasets. | `PIPELINE_DIR/sanitized/FC_resid/...` |
 | 3 | `scripts/03_ml_hpc/` | `make_vaccine_tsv.sh` lists the datasets. `qsub_*.qs` runs `run_rank_ml.R` on each one (glmnet, SVM-radial, RF, BART). | `PIPELINE_DIR/results/<resid>/<model>/<dataset>/` |
 | 4 | `scripts/04_tripathogen_analyses.qmd` | Main analysis notebook: ROC, bootstrap importance stability, knee point, overlaps, concordance tests, heatmaps, limma, surrogate trees. | Most of Figs 3–5 and Supp Data |
