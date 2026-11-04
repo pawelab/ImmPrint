@@ -17,6 +17,7 @@ ImmArch/
 │   ├── immport_gene_filtering.R
 │   └── immport_pathway_scores.R
 ├── scripts/                 # run in numeric order
+│   ├── 00_prepare_isdr_data.R
 │   ├── 01_residualize_age_fc.qmd
 │   ├── 02_feature_engineering.qmd
 │   ├── 03_ml_hpc/           # SGE array jobs (BU SCC) + run_rank_ml.R
@@ -49,7 +50,8 @@ Open `ImmArch.Rproj` (or run from the repo root) so that `here::here()` resolves
 
 | Step | Script | What it does | Main output |
 |---|---|---|---|
-| 1 | `scripts/01_residualize_age_fc.qmd` | Regresses each gene on age (`Y ~ Age`) at baseline and post-vaccination and keeps the residuals. Then computes FC = post − baseline. | `DATA_DIR/filtered_expression_data_FC_age_residualized.csv` |
+| 0 | `scripts/00_prepare_isdr_data.R` | Splits the ISDR ExpressionSet into day-0, day-3 and earliest post-vaccination tables, with the 35 metadata columns. | `DATA_DIR/filtered_expression_data_{timepoint_0,timepoint_3,minimum_timepoint}[_with_meta].csv` |
+| 1 | `scripts/01_residualize_age_fc.qmd` | Regresses each gene on age (`Y ~ Age`) at baseline and post-vaccination and keeps the residuals. Then computes FC = post − baseline, with and without residualization. | `DATA_DIR/filtered_expression_data_FC_age_{residualized,notresidualized}.csv` |
 | 2 | `scripts/02_feature_engineering.qmd` | Variance filter (5% steps), then BTM genes, then BTM scores (mean / weighted / GSVA). Drops moderate responders and writes the sanitized datasets. | `PIPELINE_DIR/sanitized/FC_resid/...` |
 | 3 | `scripts/03_ml_hpc/` | `make_vaccine_tsv.sh` lists the datasets. `qsub_*.qs` runs `run_rank_ml.R` on each one (glmnet, SVM-radial, RF, BART). | `PIPELINE_DIR/results/<resid>/<model>/<dataset>/` |
 | 4 | `scripts/04_tripathogen_analyses.qmd` | Main analysis notebook: ROC, bootstrap importance stability, knee point, overlaps, concordance tests, heatmaps, limma, surrogate trees. | Most of Figs 3–5 and Supp Data |
@@ -74,10 +76,17 @@ See [`docs/FIGURES.md`](docs/FIGURES.md) for which script produces each figure a
 
 ## Data
 
-Expression and antibody data come from the HIPC Immune Signatures Data Resource (Diray-Arce et al., *Sci Data* 2022). Raw data are **not** included in this repository. Scripts expect the following files in `DATA_DIR`:
+Expression and antibody data come from the HIPC Immune Signatures Data Resource (Diray-Arce et al., *Sci Data* 2022, https://doi.org/10.1038/s41597-022-01714-7). Raw data are **not** included in this repository.
 
-- `filtered_expression_data_timepoint_0_with_meta.csv`: baseline VST expression plus 35 metadata columns
-- `filtered_expression_data_minimum_timepoint_with_meta.csv`: earliest post-vaccination timepoint (days 1–14)
+1. Download `all_noNorm_withResponse_eset.rds` from the ISDR and place it in `DATA_DIR` (or point `IMMARCH_ESET` to it).
+2. Run `scripts/00_prepare_isdr_data.R`. It writes the timepoint tables that step 1 reads:
+   - `filtered_expression_data_timepoint_0_with_meta.csv`: baseline samples
+   - `filtered_expression_data_minimum_timepoint_with_meta.csv`: earliest post-vaccination sample per participant
+
+   Each table holds every sample in the eset. Metadata (35 columns) is filled only for the samples in that subset, and step 1 keeps those with `filter(!is.na(age_imputed))`.
+
+Gene sets:
+
 - `gene_sets/BTM_plus/BTM_Plus_Longform.csv`: BTM membership in long format. **Included in this repo**; it comes from the MIT-licensed [BTM package](https://github.com/shuzhao-li/BTM) (see `data/gene_sets/BTM_plus/README.md`).
 - `gene_sets/Immport/immport_all_genes_expanded_wide.csv`: ImmPort gene list (benchmark only)
 
