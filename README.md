@@ -12,6 +12,7 @@ ImmArch is an interpretable machine-learning framework that predicts high vs. lo
 ImmArch/
 ├── config.R                 # all paths (data, pipeline outputs, figures)
 ├── install_packages.R       # CRAN + Bioconductor dependencies
+├── data/gene_sets/          # BTM_Plus and ImmPort gene sets (+ how they were built)
 ├── R/                       # function libraries (sourced, no side effects)
 │   ├── filter_by_pathogen_variance.R
 │   ├── btm_gene_filtering.R
