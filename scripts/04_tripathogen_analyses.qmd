@@ -4706,11 +4706,6 @@ mean(dmat[nondurable, nondurable][upper.tri(dmat[nondurable, nondurable])])
 mean(dmat[durable, nondurable])
 ```
 
-```{r}
-#TODO: Try with Median? Expression
-#TODO: lolipop plot for modules & genes b/w 2 and 3 pathogen union?
-```
-
 ## Shared Genes Within Modules
 
 ##### A) Build gene lists from the 8 pathways (from your `pos_pathways`)
@@ -5351,19 +5346,13 @@ mean(
 ```
 
 ::: callout-note
-**HepB vs Flu:** 54.5% concordant
+Pairwise sign concordance (expected under independence: 50%):
 
-*Slightly above random. Weak alignment. Not strong.*
+- **HepB vs Flu:** 54.5%
+- **HepB vs YF:** 50%
+- **Flu vs YF:** 59.1%
 
-**HepB vs YF:** 50% concordant (Random)
-
-**Flu vs YF:** 59.1% concordant
-
-*That is above random. That matches your r = 0.26. There is weak but real directional alignment.*
-
-**All three same direction:** 31.8% (*Independence expected at 25%*)
-
-*If random across 3 independent signs: Expected = 25%. You have \~32%. That is slightly enriched.*
+**All three same direction:** 31.8% (expected under independence: 25%)
 :::
 
 # Model Top Features
