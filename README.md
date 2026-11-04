@@ -24,6 +24,7 @@ ImmArch/
 │   ├── 05_all_btms_limma_fig5c.R
 │   ├── 06_power_analysis_suppfig10.R
 │   └── figures/             # stand-alone figure/table scripts
+├── docs/FIGURES.md          # figure/table → script map
 └── notebooks/
     ├── exploratory/         # cohort PCA/UMAP overview (not required for results)
     └── qc/                  # responder-label consistency check
@@ -67,28 +68,9 @@ Rscript scripts/03_ml_hpc/run_rank_ml.R \
 
 The response column is `maxRBA_p30` for influenza and `MFC_p30` for hepatitis B and yellow fever. Before submitting, edit the `#$ -P`, `BASEDIR` and `SCRIPT` lines in each `qsub_*.qs`. Also set the `-t` array range to match the number of rows in `vaccine_files_with_response.tsv`. `qsub_rf_immport.qs` runs the ImmPort-feature benchmark that is reported in Supp Table 2.
 
-## Figure and table map
+## Figures
 
-| Figure / table | Script |
-|---|---|
-| Fig 1B, Supp Fig 1 | `scripts/figures/fig1b_suppfig1_age_sex_residualization.R` |
-| Fig 1C | `scripts/figures/fig1c_ab_titers_by_pathogen.R` |
-| Fig 1D, Supp Fig 2 (and the study/pathogen embedding panels) | `scripts/figures/fig1d_suppfig2_fc_umap_pca.R` |
-| Fig 3A–C | `scripts/figures/fig3abc_roc_curves.R` |
-| Fig 3D–F, Supp Fig 4 (knee point) | `04_tripathogen_analyses.qmd`, sections *Feature Importance Stability* and *Weighted Knee Detections* |
-| Fig 3G–I | Correlation matrices from `04_tripathogen_analyses.qmd`, plotted by `scripts/figures/fig3ghi_top_btm_corr_heatmaps.R` |
-| Fig 4A–C, Supp Fig 7 | `04_tripathogen_analyses.qmd`, section *Decision Trees* |
-| Fig 4D, Supp Fig 8A | `scripts/figures/fig4d_suppfig8_limma_volcanoes.R` (limma tables from `04_…qmd`, section *P Values*) |
-| Fig 5A, Supp Fig 9 | `04_tripathogen_analyses.qmd`, sections *BTM Pathway Overlaps* and *BTM Genes Overlap* |
-| Fig 5B | `04_tripathogen_analyses.qmd`, section *BTM Shared Modules* (Cohen's d, permutation test, directional concordance) |
-| Fig 5C | `scripts/05_all_btms_limma_fig5c.R` |
-| Supp Figs 5–6 | `04_tripathogen_analyses.qmd`, sections *BTM Module Heatmaps* and *Violin plots* |
-| Supp Fig 10 | `scripts/06_power_analysis_suppfig10.R` |
-| Supp Table 1 | `scripts/figures/supptable1_participant_table.R` |
-| Supp Table 2 | Aggregated from step 3 outputs: `04_tripathogen_analyses.qmd`, section *Model Stats Check* |
-| Supp Data 2–4, 7–9 | `04_tripathogen_analyses.qmd` (*P Values*) and `05_all_btms_limma_fig5c.R` |
-
-Figs 1A and 2 and Supp Fig 3 are schematics and have no code.
+See [`docs/FIGURES.md`](docs/FIGURES.md) for which script produces each figure and table.
 
 ## Data
 
