@@ -90,7 +90,7 @@ Expression and antibody data come from the HIPC Immune Signatures Data Resource 
 Gene sets:
 
 - `gene_sets/BTM_plus/BTM_Plus_Longform.csv`: BTM membership in long format. **Included in this repo**; it comes from the MIT-licensed [BTM package](https://github.com/shuzhao-li/BTM) (see `data/gene_sets/BTM_plus/README.md`).
-- `gene_sets/Immport/immport_all_genes_expanded_wide.csv`: ImmPort immune gene list. Used for the ImmPort feature comparison in Supp Table 2; downstream analyses use BTM features. Available from [ImmPort](https://doi.org/10.21430/9PD6-Z002).
+- `gene_sets/Immport/immport_all_genes_expanded_wide.csv`: ImmPort immune gene lists (153 GO/Reactome terms). **Included in this repo**, along with the scripts that downloaded and parsed them (see `data/gene_sets/Immport/README.md`). Used for the ImmPort feature comparison in Supp Table 2; downstream analyses use BTM features.
 
 ## Software
 
