@@ -12,11 +12,11 @@ source(here::here("config.R"))
 infile_roc_hepb<-file.path(PIPELINE_DIR, "results/HepB_top30expr_BTMPathway/rf/Hepatitis B_meta_filtered_top30expr_BTMgenes_BTMpathways_gsva_noMed/test_holdout/roc_curve.csv")
 infile_pr_hepb<-file.path(PIPELINE_DIR, "results/HepB_top30expr_BTMPathway/rf/Hepatitis B_meta_filtered_top30expr_BTMgenes_BTMpathways_gsva_noMed/test_holdout/pr_curve.csv")
 
-vf_infile_roc_hepb<-file.path(PIPELINE_DIR, "supportingModels/HepB_top30expr_BTMgenes/rf/Hepatitis B_meta_filtered_top30expr_BTMgenes_noMed/test_holdout/roc_curve.csv")
-vf_infile_pr_hepb<-file.path(PIPELINE_DIR, "supportingModels/HepB_top30expr_BTMgenes/rf/Hepatitis B_meta_filtered_top30expr_BTMgenes_noMed/test_holdout/pr_curve.csv")
+vf_infile_roc_hepb<-file.path(PIPELINE_DIR, "supportingModels/HepB_top30expr_varfilt/rf/Hepatitis B_meta_filtered_top30expr_noMed/test_holdout/roc_curve.csv")
+vf_infile_pr_hepb<-file.path(PIPELINE_DIR, "supportingModels/HepB_top30expr_varfilt/rf/Hepatitis B_meta_filtered_top30expr_noMed/test_holdout/pr_curve.csv")
 
-mg_infile_roc_hepb<-file.path(PIPELINE_DIR, "supportingModels/HepB_top30expr_varfilt/rf/Hepatitis B_meta_filtered_top30expr_noMed/test_holdout/roc_curve.csv")
-mg_infile_pr_hepb<-file.path(PIPELINE_DIR, "supportingModels/HepB_top30expr_varfilt/rf/Hepatitis B_meta_filtered_top30expr_noMed/test_holdout/pr_curve.csv")
+mg_infile_roc_hepb<-file.path(PIPELINE_DIR, "supportingModels/HepB_top30expr_BTMgenes/rf/Hepatitis B_meta_filtered_top30expr_BTMgenes_noMed/test_holdout/roc_curve.csv")
+mg_infile_pr_hepb<-file.path(PIPELINE_DIR, "supportingModels/HepB_top30expr_BTMgenes/rf/Hepatitis B_meta_filtered_top30expr_BTMgenes_noMed/test_holdout/pr_curve.csv")
 
 
 # YF
@@ -34,8 +34,8 @@ mg_infile_pr_yf<-file.path(PIPELINE_DIR, "supportingModels/YF_top30expr_BTMgenes
 infile_roc_flu<-file.path(PIPELINE_DIR, "results/Influenza_top40expr_BTMPathway/rf/Influenza_meta_filtered_top40expr_BTMgenes_BTMpathways_gsva_noMed/test_holdout/roc_curve.csv")
 infile_pr_flu<-file.path(PIPELINE_DIR, "results/Influenza_top40expr_BTMPathway/rf/Influenza_meta_filtered_top40expr_BTMgenes_BTMpathways_gsva_noMed/test_holdout/pr_curve.csv")
 
-vf_infile_roc_flu<-file.path(PIPELINE_DIR, "supportingModels/Influenza_top40expr_BTMgenes/rf/Influenza_meta_filtered_top40expr_BTMgenes_noMed/test_holdout/roc_curve.csv")
-vf_infile_pr_flu<-file.path(PIPELINE_DIR, "supportingModels/Influenza_top40expr_BTMgenes/rf/Influenza_meta_filtered_top40expr_BTMgenes_noMed/test_holdout/pr_curve.csv")
+vf_infile_roc_flu<-file.path(PIPELINE_DIR, "supportingModels/Influenza_top40expr_varfilt/rf/Influenza_meta_filtered_top40expr_noMed/test_holdout/roc_curve.csv")
+vf_infile_pr_flu<-file.path(PIPELINE_DIR, "supportingModels/Influenza_top40expr_varfilt/rf/Influenza_meta_filtered_top40expr_noMed/test_holdout/pr_curve.csv")
 
 mg_infile_roc_flu<-file.path(PIPELINE_DIR, "supportingModels/Influenza_top40expr_BTMgenes/rf/Influenza_meta_filtered_top40expr_BTMgenes_noMed/test_holdout/roc_curve.csv")
 mg_infile_pr_flu<-file.path(PIPELINE_DIR, "supportingModels/Influenza_top40expr_BTMgenes/rf/Influenza_meta_filtered_top40expr_BTMgenes_noMed/test_holdout/pr_curve.csv")
