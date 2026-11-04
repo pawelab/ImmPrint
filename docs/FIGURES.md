@@ -18,7 +18,7 @@ Which script produces each figure and table in the manuscript.
 | Supp Figs 5–6 | `04_tripathogen_analyses.qmd`, sections *BTM Module Heatmaps* and *Violin plots* |
 | Supp Fig 10 | `scripts/06_power_analysis_suppfig10.R` |
 | Supp Table 1 | `scripts/figures/supptable1_participant_table.R` |
-| Supp Table 2 | Aggregated from step 3 outputs: `04_tripathogen_analyses.qmd`, section *Model Stats Check* |
+| Supp Table 2 | Aggregated from step 3 outputs (BTM and ImmPort runs): `04_tripathogen_analyses.qmd`, section *Model Stats Check* |
 | Supp Data 2–4, 7–9 | `04_tripathogen_analyses.qmd` (*P Values*) and `05_all_btms_limma_fig5c.R` |
 
 Figs 1A and 2 and Supp Fig 3 are schematics and have no code.
