@@ -5370,8 +5370,8 @@ mean(
 
 These are the weighted knee FI ranks. We see difference in the key ML determining features. These are consistent with literature. This would be figure 1?
 
-::: callout-important
-Need Citations Here!
+::: callout-note
+Literature context for these features is discussed in the manuscript (in preparation).
 :::
 
 ## Feature Importance Radar Plots
