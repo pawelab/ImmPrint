@@ -2,8 +2,6 @@
 
 Code for **"Learned Immune Architectures of Antibody Responsiveness Across Vaccines"**.
 
-**Author:** Stephanie P Hao (sphao@bu.edu)
-
 ImmArch is an interpretable machine-learning framework that predicts high vs. low antibody responders from post-vaccination blood transcriptomic fold changes. It covers three HIPC / Immune Signatures Data Resource (ISDR) cohorts: influenza (n = 776), hepatitis B (n = 160) and yellow fever (n = 96). Genes are aggregated into Blood Transcriptional Modules (BTMs) with GSVA, and a random forest is trained for each pathogen. Predictions are then interpreted with bootstrapped permutation importance, surrogate decision trees, limma differential expression and a cross-pathogen concordance test.
 
 ## Repository layout
