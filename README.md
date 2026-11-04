@@ -48,27 +48,17 @@ Open `ImmArch.Rproj` (or run from the repo root) so that `here::here()` resolves
 
 ## Pipeline
 
-| Step | Script | What it does | Main output |
-|---|---|---|---|
-| 0 | `scripts/00_prepare_isdr_data.R` | Splits the ISDR ExpressionSet into day-0, day-3 and earliest post-vaccination tables, with the 35 metadata columns. | `DATA_DIR/filtered_expression_data_{timepoint_0,timepoint_3,minimum_timepoint}[_with_meta].csv` |
-| 1 | `scripts/01_residualize_age_fc.qmd` | Regresses each gene on age (`Y ~ Age`) at baseline and post-vaccination and keeps the residuals. Then computes FC = post − baseline, with and without residualization. | `DATA_DIR/filtered_expression_data_FC_age_{residualized,notresidualized}.csv` |
-| 2 | `scripts/02_feature_engineering.qmd` | Variance filter (5% steps), then BTM genes, then BTM scores (mean / weighted / GSVA). Drops moderate responders and writes the sanitized datasets. | `PIPELINE_DIR/sanitized/FC_resid/...` |
-| 3 | `scripts/03_ml_hpc/` | `make_vaccine_tsv.sh` lists the datasets. `qsub_*.qs` runs `run_rank_ml.R` on each one (glmnet, SVM-radial, RF, BART). | `PIPELINE_DIR/results/<resid>/<model>/<dataset>/` |
-| 4 | `scripts/04_tripathogen_analyses.qmd` | Main analysis notebook: ROC, bootstrap importance stability, knee point, overlaps, concordance tests, heatmaps, limma, surrogate trees. | Most of Figs 3–5 and Supp Data |
-| 5 | `scripts/05_all_btms_limma_fig5c.R` | limma on all predictive BTMs plus the shared/concordant volcano. | Fig 5C, Supp Data 7–9 |
-| 6 | `scripts/06_power_analysis_suppfig10.R` | Gene-level vs module-level power curves. | Supp Fig 10 |
+Run the scripts in `scripts/` in numeric order:
 
-Example call for a single model (outside the scheduler):
+0. Split the ISDR eset into timepoint tables
+1. Age residualization and fold change
+2. Feature engineering (variance filter → BTM genes → GSVA)
+3. Model training on the cluster (`03_ml_hpc/`)
+4. Main analysis: importance, concordance, trees, limma
+5. limma on all predictive BTMs
+6. Power analysis
 
-```bash
-Rscript scripts/03_ml_hpc/run_rank_ml.R \
-  --file "<dataset>.csv" --model rf --response MFC_p30 --outdir out/ \
-  --n_meta_cols 35 --feature_prefix "BTMgsva__" \
-  --folds 10 --repeats 10 --seed 42 --test_frac 0.2 --split_seed 123 \
-  --fi_method permute --fi_max_features 1000 --fi_n_permute 3
-```
-
-The response column is `maxRBA_p30` for influenza and `MFC_p30` for hepatitis B and yellow fever. Before submitting, edit the `#$ -P`, `BASEDIR` and `SCRIPT` lines in each `qsub_*.qs`. Also set the `-t` array range to match the number of rows in `vaccine_files_with_response.tsv`. `qsub_rf_immport.qs` runs the same models on ImmPort-based features, which were evaluated during model development and are reported in Supp Table 2 (downstream analyses use BTM features).
+See [`scripts/README.md`](scripts/README.md) for inputs and outputs of each step.
 
 ## Figures
 
