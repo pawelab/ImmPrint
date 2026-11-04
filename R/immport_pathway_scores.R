@@ -1,6 +1,7 @@
 # =============================================================================
 # ImmArch | ImmPort GO-pathway scores: mean, weighted mean, GSVA
-# Function library. Used for the ImmPort benchmark (Supp Table 2).
+# Function library. ImmPort GO-pathway features were evaluated during model
+# development; the analyses reported in the paper use BTM features.
 # Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 

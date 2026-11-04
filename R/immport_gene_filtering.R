@@ -1,7 +1,7 @@
 # =============================================================================
 # ImmArch | Restrict expression to ImmPort immune genes
-# Function library. ImmPort features were benchmarked (Supp Table 2)
-# but not used for the final models.
+# Function library. ImmPort features were evaluated during model development;
+# the analyses reported in the paper use BTM features.
 # Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 

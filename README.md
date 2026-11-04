@@ -70,7 +70,7 @@ Rscript scripts/03_ml_hpc/run_rank_ml.R \
   --fi_method permute --fi_max_features 1000 --fi_n_permute 3
 ```
 
-The response column is `maxRBA_p30` for influenza and `MFC_p30` for hepatitis B and yellow fever. Before submitting, edit the `#$ -P`, `BASEDIR` and `SCRIPT` lines in each `qsub_*.qs`. Also set the `-t` array range to match the number of rows in `vaccine_files_with_response.tsv`. `qsub_rf_immport.qs` runs the ImmPort-feature benchmark that is reported in Supp Table 2.
+The response column is `maxRBA_p30` for influenza and `MFC_p30` for hepatitis B and yellow fever. Before submitting, edit the `#$ -P`, `BASEDIR` and `SCRIPT` lines in each `qsub_*.qs`. Also set the `-t` array range to match the number of rows in `vaccine_files_with_response.tsv`. `qsub_rf_immport.qs` runs the same models on ImmPort-based features, which were evaluated during model development (the reported analyses use BTM features).
 
 ## Figures
 
@@ -90,7 +90,7 @@ Expression and antibody data come from the HIPC Immune Signatures Data Resource 
 Gene sets:
 
 - `gene_sets/BTM_plus/BTM_Plus_Longform.csv`: BTM membership in long format. **Included in this repo**; it comes from the MIT-licensed [BTM package](https://github.com/shuzhao-li/BTM) (see `data/gene_sets/BTM_plus/README.md`).
-- `gene_sets/Immport/immport_all_genes_expanded_wide.csv`: ImmPort gene list (benchmark only)
+- `gene_sets/Immport/immport_all_genes_expanded_wide.csv`: ImmPort immune gene list. Only needed to rerun the ImmPort feature comparison from model development; the reported analyses use BTM features. Available from [ImmPort](https://doi.org/10.21430/9PD6-Z002).
 
 ## Software
 
