@@ -84,10 +84,6 @@ Gene sets:
 
 R 4.4.3 (ML on BU SCC) and R 4.5.2 (downstream analyses). Main packages: caret, randomForest, glmnet, kernlab, dbarts, pROC, PRROC, GSVA 2.4.5, limma 3.66.0, rpart 4.1.24, pvca 1.50.0, pwr 1.3-0, ggplot2 4.0.2, tidyverse 2.0.0.
 
-## Citation
-
-> Hao, S. P. & Przytycki, P. F. Learned immune architectures of antibody responsiveness across vaccines. *(in preparation)*
-
 ## License
 
 MIT. See `LICENSE`.
