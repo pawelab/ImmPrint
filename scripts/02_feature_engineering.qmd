@@ -1,0 +1,307 @@
+---
+title: "Dataset Filtration Pipeline: variance → BTM genes → BTM pathways (GSVA)"
+format: 
+  html:
+    toc: true
+    code-fold: true
+    toc-location: left-body
+  pdf: default
+editor: visual
+execute:
+  warning: false
+---
+
+```{r}
+#| include: False
+#| label: setup
+source(here::here("config.R"))
+ 
+# Packages
+library(dplyr)
+library(readr)
+library(stringr)
+
+# If you run GSVA in the pathways step:
+# 
+library(GSVA)
+library(SummarizedExperiment)
+
+# ----------------------------
+# SOURCE YOUR FUNCTION FILES
+# ----------------------------
+# Update these paths to where you keep the function scripts.
+# Suggestion: put them in something like ./R/ and keep ONLY functions in them.
+source(here::here("R", "filter_by_pathogen_variance.R"))
+source(here::here("R", "btm_gene_filtering.R"))
+source(here::here("R", "btm_pathway_scores.R"))
+
+# Global knobs
+n_meta_cols <- 35
+
+# BTM longform file path (edit)
+btm_long_path <- file.path(GENESET_DIR, "BTM_plus/BTM_Plus_Longform.csv")
+
+# ----------------------------
+# INPUTS (EDIT THESE 2 FILES)
+# ----------------------------
+fc_inputs <- list(
+  FC_no_resid  = file.path(DATA_DIR, "filtered_expression_data_FC_age_notresidualized.csv"),
+  FC_resid     = file.path(DATA_DIR, "filtered_expression_data_FC_age_residualized.csv")
+)
+
+# Base output directory (edit)
+base_outdir <- PIPELINE_DIR
+dir.create(base_outdir, recursive = TRUE, showWarnings = FALSE)
+```
+
+## 1. Variance Filtration
+
+```{r}
+#| label: var_filter
+var_outdirs <- list()
+
+for (nm in names(fc_inputs)) {
+message("\n=== Variance filtering: ", nm, " ===")
+
+input_csv <- fc_inputs[[nm]]
+outdir    <- file.path(base_outdir, nm, "var_filtered")
+dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
+
+filter_by_pathogen_variance(
+input_file  = input_csv,
+output_dir  = outdir,
+n_meta_cols = n_meta_cols
+)
+
+var_outdirs[[nm]] <- outdir
+}
+```
+
+## 2. BTM Gene Filtration
+
+```{r}
+#| label: BTM genes
+
+btm_gene_outdirs <- list()
+
+for (nm in names(var_outdirs)) {
+message("\n=== BTM gene filtering: ", nm, " ===")
+
+in_dir <- var_outdirs[[nm]]
+outdir <- file.path(base_outdir, nm, "btm_genes")
+dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
+
+var_files <- list.files(
+  in_dir,
+  pattern = "_meta_filtered_top\\d+(\\.\\d+)?expr\\.csv$",
+  full.names = TRUE,
+  recursive = TRUE
+)
+
+process_btm_outputs(
+files         = var_files,
+btm_long_path = btm_long_path,
+output_dir    = outdir,
+n_meta_cols   = n_meta_cols
+)
+
+btm_gene_outdirs[[nm]] <- outdir
+}
+```
+
+## 3. BTM Pathways (GSVA only)
+
+```{r}
+#| label: BTM pathways
+
+for (nm in names(btm_gene_outdirs)) {
+message("\n=== BTM pathways (GSVA): ", nm, " ===")
+
+genes_dir <- btm_gene_outdirs[[nm]]
+outdir    <- file.path(base_outdir, nm, "btm_pathways")
+dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
+
+btm_gene_files <- list.files(
+  genes_dir,
+  pattern = "_BTMgenes\\.csv$",
+  full.names = TRUE
+)
+
+process_btm_pathway_scores_from_filtered(
+files         = btm_gene_files,
+btm_long_path = btm_long_path,
+output_dir    = outdir,
+n_meta_cols   = n_meta_cols,
+methods       = "gsva"
+)
+}
+```
+
+```{r}
+suppressPackageStartupMessages({
+  library(readr)
+  library(dplyr)
+  library(stringr)
+})
+
+# ----------------------------
+# CONFIG (edit these)
+# ----------------------------
+pipeline_root <- PIPELINE_DIR
+n_meta_cols   <- 35
+
+# Which stages to sanitize (folders created by your qmd)
+stage_dirs <- c("var_filtered", "btm_genes", "btm_pathways")
+
+# ----------------------------
+# HELPERS
+# ----------------------------
+
+# Decide which responder column to use for filtering
+pick_responder_col <- function(df) {
+  # prefer pathogen column if present
+  pathogen_val <- NA_character_
+  if ("pathogen" %in% names(df)) {
+    # if mixed pathogens (shouldn't be), just take first non-NA
+    pathogen_val <- df$pathogen[which(!is.na(df$pathogen))[1]]
+  }
+
+  if (!is.na(pathogen_val) && grepl("^influenza$", pathogen_val, ignore.case = TRUE)) {
+    if ("maxRBA_p30" %in% names(df)) return("maxRBA_p30")
+  } else {
+    if ("MFC_p30" %in% names(df)) return("MFC_p30")
+  }
+
+  # fallback (last resort)
+  if ("Outcome" %in% names(df)) return("Outcome")
+  return(NA_character_)
+}
+
+# Filter out moderateResponder rows
+drop_moderate_responder <- function(df) {
+  resp_col <- pick_responder_col(df)
+
+  if (is.na(resp_col)) {
+    warning("No responder column found (expected pathogen+maxRBA_p30 or MFC_p30 or Outcome). Leaving rows unchanged.")
+    return(df)
+  }
+
+  # robust to factor/character
+  resp_vec <- as.character(df[[resp_col]])
+  keep <- !(tolower(resp_vec) == "moderateresponder")
+
+  df[keep, , drop = FALSE]
+}
+
+# For BTM pathway CSVs: remove raw genes and keep only meta + pathways
+# Pathway columns created by your code start with: BTMmean__ / BTMweighted__ / BTMgsva__
+strip_to_btm_pathways_only <- function(df, n_meta_cols = 35) {
+  if (ncol(df) < n_meta_cols) {
+    warning("ncol(df) < n_meta_cols; keeping all columns.")
+    return(df)
+  }
+
+  meta_cols <- names(df)[seq_len(n_meta_cols)]
+  pathway_cols <- names(df)[grepl("^BTM(mean|weighted|gsva)__", names(df))]
+
+  if (length(pathway_cols) == 0) {
+    warning("No BTM pathway columns detected (expected ^BTM(mean|weighted|gsva)__). Leaving columns unchanged.")
+    return(df)
+  }
+
+  df %>% dplyr::select(dplyr::all_of(c(meta_cols, pathway_cols)))
+}
+
+# Add "noMed" into filename before .csv (or at end if no .csv)
+add_noMed_to_filename <- function(path) {
+  if (grepl("\\.csv$", path, ignore.case = TRUE)) {
+    sub("\\.csv$", "_noMed.csv", path, ignore.case = TRUE)
+  } else {
+    paste0(path, "_noMed")
+  }
+}
+
+# Build sanitized path under pipeline_root/sanitized/ preserving relative structure
+make_sanitized_path <- function(infile, pipeline_root) {
+  rel <- sub(paste0("^", gsub("([\\^\\$\\.|\\+\\(\\)\\[\\]\\{\\}\\\\])", "\\\\\\1", pipeline_root), "/?"), "", infile)
+  out <- file.path(pipeline_root, "sanitized", rel)
+  out <- add_noMed_to_filename(out)
+  out
+}
+
+# ----------------------------
+# MAIN
+# ----------------------------
+
+# find all csvs under the stage dirs
+all_files <- c()
+for (sd in stage_dirs) {
+  d <- file.path(pipeline_root, sd)
+  if (!dir.exists(d)) next
+  all_files <- c(all_files, list.files(d, pattern = "\\.csv$", full.names = TRUE, recursive = TRUE))
+}
+
+# also handle your structure: pipeline_root/<FC_no_resid>/<stage>/...
+# so search one level down for stage dirs too
+subdirs_lvl1 <- list.dirs(pipeline_root, recursive = FALSE, full.names = TRUE)
+for (sub in subdirs_lvl1) {
+  for (sd in stage_dirs) {
+    d <- file.path(sub, sd)
+    if (!dir.exists(d)) next
+    all_files <- c(all_files, list.files(d, pattern = "\\.csv$", full.names = TRUE, recursive = TRUE))
+  }
+}
+
+all_files <- unique(all_files)
+cat("Found", length(all_files), "CSV files across stages.\n")
+
+if (length(all_files) == 0) {
+  stop("No CSV files found. Check pipeline_root and stage_dirs.")
+}
+
+# process each file
+for (infile in all_files) {
+  # read
+  df <- readr::read_csv(infile, show_col_types = FALSE)
+
+  n_before <- nrow(df)
+
+  # 1) drop moderateResponder rows (Influenza uses maxRBA_p30, others MFC_p30)
+  df2 <- drop_moderate_responder(df)
+
+  n_after <- nrow(df2)
+
+  # 2) if it's a BTM pathways output, remove raw gene columns
+  # match any of the three method outputs
+  is_btm_pathways <- grepl("_BTMpathways_(mean|weighted|gsva)\\.csv$", basename(infile), ignore.case = TRUE)
+
+  if (is_btm_pathways) {
+    df2 <- strip_to_btm_pathways_only(df2, n_meta_cols = n_meta_cols)
+  }
+
+  # write to sanitized/ mirrored path with noMed
+  outfile <- make_sanitized_path(infile, pipeline_root)
+  outdir  <- dirname(outfile)
+  dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
+
+  readr::write_csv(df2, outfile)
+
+  cat(
+    sprintf(
+      "Wrote: %s | rows %d -> %d%s\n",
+      outfile, n_before, n_after,
+      ifelse(is_btm_pathways, paste0(" | cols kept=", ncol(df2)), "")
+    )
+  )
+}
+
+cat("\nDone. Sanitized outputs are under:\n", file.path(pipeline_root, "sanitized"), "\n")
+
+```
+
+## Session Info
+
+```{r}
+#| label: session info
+sessionInfo()
+```

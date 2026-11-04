@@ -1,0 +1,38 @@
+# Data and outputs are not tracked (ISDR data must be obtained from source)
+data/
+output/
+*.csv
+*.tsv
+*.rds
+*.RDS
+*.RData
+*.rda
+*.pdf
+*.png
+*.jpg
+*.html
+
+# Quarto / knitr
+*_cache/
+*_files/
+_freeze/
+.quarto/
+
+# R / RStudio
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Rproj.user/
+renv/library/
+renv/staging/
+
+# HPC logs
+*.o[0-9]*
+*.e[0-9]*
+*.po[0-9]*
+*.pe[0-9]*
+
+# OS
+.DS_Store
+Thumbs.db
