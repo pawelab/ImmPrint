@@ -78,7 +78,7 @@ Expression and antibody data come from the HIPC Immune Signatures Data Resource 
 
 - `filtered_expression_data_timepoint_0_with_meta.csv`: baseline VST expression plus 35 metadata columns
 - `filtered_expression_data_minimum_timepoint_with_meta.csv`: earliest post-vaccination timepoint (days 1–14)
-- `gene_sets/BTM_plus/BTM_Plus_Longform.csv`: BTM membership (long format)
+- `gene_sets/BTM_plus/BTM_Plus_Longform.csv`: BTM membership in long format. **Included in this repo**; it comes from the MIT-licensed [BTM package](https://github.com/shuzhao-li/BTM) (see `data/gene_sets/BTM_plus/README.md`).
 - `gene_sets/Immport/immport_all_genes_expanded_wide.csv`: ImmPort gene list (benchmark only)
 
 ## Software

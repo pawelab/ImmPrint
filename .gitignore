@@ -1,5 +1,6 @@
 # Data and outputs are not tracked (ISDR data must be obtained from source)
-data/
+data/*
+!data/gene_sets/
 output/
 *.csv
 *.tsv
@@ -11,6 +12,9 @@ output/
 *.png
 *.jpg
 *.html
+
+# ...except the bundled gene-set files
+!data/gene_sets/**
 
 # Quarto / knitr
 *_cache/
