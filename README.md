@@ -51,7 +51,7 @@ Run the scripts in `scripts/` in numeric order:
 0. Split the ISDR eset into timepoint tables
 1. Age residualization and fold change
 2. Feature engineering (variance filter → BTM genes → GSVA)
-3. Model training on the cluster (`03_ml_hpc/`)
+3. Model training
 4. Main analysis: importance, concordance, trees, limma
 5. limma on all predictive BTMs
 6. Power analysis
