@@ -1,6 +1,6 @@
 # =============================================================================
 # ImmuneArch | Fig 4D + Supp Fig 8A: module- and gene-level limma volcano plots
-# In : PIPELINE_DIR/results/perModule_*limma*/ (written by 04_tripathogen_analyses.qmd)
+# In : PIPELINE_DIR/results/perModule_*limma*/ (written by 04_xai_model_interpretation.qmd)
 # Out: PIPELINE_DIR/results/perModule_gene_limma/, perModule_BTM_GSVA_limma/
 # Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================

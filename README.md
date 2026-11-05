@@ -22,9 +22,9 @@ ImmuneArch/
 │   ├── 01_residualize_age_fc.qmd
 │   ├── 02_feature_engineering.qmd
 │   ├── 03_ml_hpc/           # SGE array jobs (BU SCC) + run_rank_ml.R
-│   ├── 04_tripathogen_analyses.qmd
-│   ├── 05_all_btms_limma_fig5c.R
-│   ├── 06_power_analysis_suppfig10.R
+│   ├── 04_xai_model_interpretation.qmd
+│   ├── 05_differential_expression.R
+│   ├── 06_power_analysis.R
 │   └── figures/             # stand-alone figure/table scripts
 └── docs/FIGURES.md          # figure/table → script map
 ```
@@ -52,8 +52,8 @@ Run the scripts in `scripts/` in numeric order:
 1. Age residualization and fold change
 2. Feature engineering (variance filter → BTM genes → GSVA)
 3. Model training
-4. Main analysis: importance, concordance, trees, limma
-5. limma on all predictive BTMs
+4. Model interpretation (XAI): permutation importance, surrogate trees and cross-pathogen concordance
+5. Differential expression analysis of all predictive BTMs
 6. Power analysis
 
 See [`scripts/README.md`](scripts/README.md) for inputs and outputs of each step.
