@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmuneArch | Fig 3G-I: correlation heatmaps of top (knee-point) BTMs
+# ImmPrint | Fig 3G-I: correlation heatmaps of top (knee-point) BTMs
 # In : PIPELINE_DIR/results/weighted_knee_module_correlations/*_cor_matrix.csv
 #      (written by scripts/04_xai_model_interpretation.qmd)
 # Out: FIG_DIR/heatmaps_with_scale/, FIG_DIR/heatmaps_raw/

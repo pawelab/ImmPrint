@@ -1,13 +1,13 @@
-# ImmuneArch
+# ImmPrint
 
 Code for **"Learned Immune Architectures of Antibody Responsiveness Across Vaccines"**.
 
-ImmuneArch is an interpretable machine-learning framework that predicts high vs. low antibody responders from post-vaccination blood transcriptomic fold changes. It covers three HIPC / Immune Signatures Data Resource (ISDR) cohorts: influenza (n = 776), hepatitis B (n = 160) and yellow fever (n = 96). Genes are aggregated into Blood Transcriptional Modules (BTMs) with GSVA, and a random forest is trained for each pathogen. Predictions are then interpreted with bootstrapped permutation importance, surrogate decision trees, limma differential expression and a cross-pathogen concordance test.
+ImmPrint is an interpretable machine-learning framework that predicts high vs. low antibody responders from post-vaccination blood transcriptomic fold changes. It covers three HIPC / Immune Signatures Data Resource (ISDR) cohorts: influenza (n = 776), hepatitis B (n = 160) and yellow fever (n = 96). Genes are aggregated into Blood Transcriptional Modules (BTMs) with GSVA, and a random forest is trained for each pathogen. Predictions are then interpreted with bootstrapped permutation importance, surrogate decision trees, limma differential expression and a cross-pathogen concordance test.
 
 ## Repository layout
 
 ```
-ImmuneArch/
+ImmPrint/
 ├── config.R                 # all paths (data, pipeline outputs, figures)
 ├── install_packages.R       # CRAN + Bioconductor dependencies
 ├── data/gene_sets/          # BTM_Plus and ImmPort gene sets (+ how they were built)
@@ -36,13 +36,13 @@ ImmuneArch/
 3. Paths default to `data/` and `output/` inside the repo. To use other locations, set environment variables, for example in `~/.Renviron`:
 
    ```
-   IMMUNEARCH_DATA_DIR=/path/to/data
-   IMMUNEARCH_GENESET_DIR=/path/to/gene_sets
-   IMMUNEARCH_PIPELINE_DIR=/path/to/fc_btm_pipeline
-   IMMUNEARCH_FIG_DIR=/path/to/figures
+   IMMPRINT_DATA_DIR=/path/to/data
+   IMMPRINT_GENESET_DIR=/path/to/gene_sets
+   IMMPRINT_PIPELINE_DIR=/path/to/fc_btm_pipeline
+   IMMPRINT_FIG_DIR=/path/to/figures
    ```
 
-Open `ImmuneArch.Rproj` (or run from the repo root) so that `here::here()` resolves correctly.
+Open `ImmPrint.Rproj` (or run from the repo root) so that `here::here()` resolves correctly.
 
 ## Pipeline
 
@@ -66,7 +66,7 @@ See [`docs/FIGURES.md`](docs/FIGURES.md) for which script produces each figure a
 
 Expression and antibody data come from the HIPC Immune Signatures Data Resource (Diray-Arce et al., *Sci Data* 2022, https://doi.org/10.1038/s41597-022-01714-7). Raw data are **not** included in this repository.
 
-1. Download `all_noNorm_withResponse_eset.rds` from the ISDR and place it in `DATA_DIR` (or point `IMMUNEARCH_ESET` to it).
+1. Download `all_noNorm_withResponse_eset.rds` from the ISDR and place it in `DATA_DIR` (or point `IMMPRINT_ESET` to it).
 2. Run `scripts/00_prepare_isdr_data.R`. It writes the timepoint tables that step 1 reads:
    - `filtered_expression_data_timepoint_0_with_meta.csv`: baseline samples
    - `filtered_expression_data_minimum_timepoint_with_meta.csv`: earliest post-vaccination sample per participant

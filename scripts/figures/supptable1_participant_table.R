@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmuneArch | Supp Table 1: participant demographics by pathogen
+# ImmPrint | Supp Table 1: participant demographics by pathogen
 # In : DATA_DIR timepoint CSVs. Out: FIG_DIR
 # Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================

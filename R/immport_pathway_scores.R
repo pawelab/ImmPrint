@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmuneArch | ImmPort GO-pathway scores: mean, weighted mean, GSVA
+# ImmPrint | ImmPort GO-pathway scores: mean, weighted mean, GSVA
 # Function library. ImmPort GO-pathway features were evaluated during model
 # development and are reported in Supp Table 2; downstream analyses use BTM features.
 # Author: Stephanie P Hao (sphao@bu.edu)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ImmuneArch | ImmPort gene lists, step 1: index JSON -> CSV
+# ImmPrint | ImmPort gene lists, step 1: index JSON -> CSV
 # all_paths_lists.json (ImmPort gene-list index) -> immport_gene_list_index.csv
 # Author: Stephanie P Hao (sphao@bu.edu)
 import csv, json

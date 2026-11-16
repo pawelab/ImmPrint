@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmuneArch | ImmPort gene lists, step 3: parse gene records into tidy tables
+# ImmPrint | ImmPort gene lists, step 3: parse gene records into tidy tables
 # Run from data/gene_sets/Immport/ (see README.md in this folder).
 # In : immport_all_genes_long.csv, immport_gene_list_index.csv
 # Out: immport_all_genes_expanded_wide.csv (used by R/immport_*.R),

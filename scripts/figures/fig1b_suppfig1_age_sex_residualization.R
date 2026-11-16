@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmuneArch | Fig 1B + Supp Fig 1: age/sex residualization checks (UMAP, PCA, R2, PVCA)
+# ImmPrint | Fig 1B + Supp Fig 1: age/sex residualization checks (UMAP, PCA, R2, PVCA)
 # In : DATA_DIR timepoint CSVs. Out: FIG_DIR/age_validation/, FIG_DIR/sex_validation/
 # Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================

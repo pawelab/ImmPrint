@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmuneArch | Fig 3A-C: held-out ROC curves, gene-level vs BTM-level models
+# ImmPrint | Fig 3A-C: held-out ROC curves, gene-level vs BTM-level models
 # Self-contained. Gene-level comparison models were trained with run_rank_ml.R
 # on the variance-filtered and BTM-gene datasets (outputs in supportingModels/).
 # In : PIPELINE_DIR/results/*/rf/*/test_holdout/{roc,pr}_curve.csv and

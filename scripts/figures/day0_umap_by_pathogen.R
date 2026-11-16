@@ -1,5 +1,5 @@
 # =============================================================================
-# ImmuneArch | UMAP of raw Day-0 expression colored by pathogen
+# ImmPrint | UMAP of raw Day-0 expression colored by pathogen
 # In : DATA_DIR/filtered_expression_data_timepoint_0_with_meta.csv
 # Out: FIG_DIR/20260225_figures/raw_dataset_UMAP_Day0_Pathogen.pdf
 # Author: Stephanie P Hao (sphao@bu.edu)

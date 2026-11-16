@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# ImmuneArch | Rebuild the ImmPort gene-set tables from all_paths_lists.json
+# ImmPrint | Rebuild the ImmPort gene-set tables from all_paths_lists.json
 # Run from this folder:  bash build_immport_genesets.sh
 # Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
