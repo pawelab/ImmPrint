@@ -3,7 +3,7 @@
 # ImmPrint | Step 3: train/evaluate one model on one dataset (CLI)
 # Models: glmnet, svmRadial, rf, bart (caret). 80/20 stratified split,
 # repeated k-fold CV, held-out ROC/PR, permutation feature importance.
-# Called by the qsub_*.qs array jobs. See README for an example call.
+# Run once per dataset listed by 03_make_vaccine_tsv.sh. See scripts/README.md.
 # Author: Stephanie P Hao (sphao@bu.edu)
 # =============================================================================
 
