@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
+# =============================================================================
+# ImmPrint | Step 3a: list the datasets to train on
+# Run from PIPELINE_DIR. Writes vaccine_files_with_response.tsv
+# (dataset path + response column) for 03_model_training.R.
 # Author: Stephanie P Hao (sphao@bu.edu)
+# =============================================================================
 set -euo pipefail
 
 base="$(pwd -P)"

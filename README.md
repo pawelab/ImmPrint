@@ -21,8 +21,8 @@ ImmPrint/
 │   ├── 00_prepare_isdr_data.R
 │   ├── 01_residualize_age_fc.qmd
 │   ├── 02_feature_engineering.qmd
-│   ├── 03_make_vaccine_tsv.sh
-│   ├── 03_run_rank_ml.R
+│   ├── 03_list_datasets.sh
+│   ├── 03_model_training.R
 │   ├── 04_xai_model_interpretation.qmd
 │   ├── 05_differential_expression.R
 │   ├── 06_power_analysis.R
